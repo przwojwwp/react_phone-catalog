@@ -1,14 +1,23 @@
 import cn from 'classnames';
 import styles from './PicturesSlider.module.scss';
 import { useInfinitySlider } from './hooks/useInfinitySlider';
-
-const images = [
-  '/img/banner-home-page-1.png',
-  '/img/cart-is-empty.png',
-  '/img/page-not-found.png',
-];
+import { useIsMobile } from '@/modules/shared/hooks';
 
 export const PicturesSlider = () => {
+  const isMobile = useIsMobile();
+
+  const images = isMobile
+    ? [
+        '/img/banner-home-page-mobile-1.png',
+        '/img/cart-is-empty.png',
+        '/img/page-not-found.png',
+      ]
+    : [
+        '/img/banner-home-page-wide-1.png',
+        '/img/banner-phones.png',
+        '/img/banner-tablets.png',
+      ];
+
   const {
     slides,
     index,
@@ -23,9 +32,9 @@ export const PicturesSlider = () => {
     onPointerCancel,
     dragOffset,
   } = useInfinitySlider({
-    images,
     autoplayMs: 5000,
     startDot: 0,
+    images,
   });
 
   return (
