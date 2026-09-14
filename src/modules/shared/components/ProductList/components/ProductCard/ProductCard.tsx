@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import styles from './ProductCard.module.scss';
 import HeartIcon from '@/assets/icons/heart.svg?react';
+import { ProductImage } from './components';
 
 type ProductCardProps = {
   product: Product;
@@ -14,11 +15,13 @@ export const ProductCard = ({
   return (
     <li key={product.id} className={styles.item}>
       <Link to={`/products/${product.itemId}`}>
-        <img
-          src={`${product.image}`}
-          alt={product.name}
-          className={styles.image}
-        />
+        <div className={styles['image-container']}>
+          <ProductImage
+            src={`${product.image}`}
+            alt={product.name}
+            className={styles.image}
+          />
+        </div>
       </Link>
       <h3 className={styles.name}>{product.name}</h3>
 

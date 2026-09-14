@@ -1,6 +1,6 @@
 .item {
-  height: 439px;
   width: 212px;
+  height: 439px;
   list-style: none;
   padding: 32px;
   display: flex;
@@ -9,6 +9,11 @@
   border: 1px solid $color-light-border;
   gap: 8px;
   border-radius: $radius-md;
+
+  @include respond(tablet) {
+    width: 237px;
+    height: 512px;
+  }
 }
 
 .image {
@@ -16,6 +21,11 @@
   width: 148px;
   height: 129px;
   object-fit: contain;
+
+  @include respond(tablet) {
+    width: 173px;
+    height: 181px;
+  }
 
   @include hover-scale;
 }

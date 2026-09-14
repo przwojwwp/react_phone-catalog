@@ -14,7 +14,7 @@ export const ShopByCategory = ({ products }: { products: Product[] }) => {
   ).length;
 
   return (
-    <section>
+    <section className={styles['shop-by-category']}>
       <header className={styles['section-header']}>
         <h2>Shop by category</h2>
       </header>

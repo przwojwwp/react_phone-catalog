@@ -27,6 +27,10 @@
 
   height: 32px;
   margin-top: 16px;
+
+  @include respond(tablet) {
+    margin-top: 0;
+  }
 }
 
 .logo-footer {

@@ -1,5 +1,16 @@
+.shop-by-category {
+  display: flex;
+  flex-direction: column;
+
+  @include respond(tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
 .section-header {
-  margin-bottom: 24px;
+  width: 100%;
 }
 
 .category-container {
@@ -8,17 +19,33 @@
   &:last-child {
     margin-bottom: 0;
   }
+
+  @include respond(tablet) {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .category-image {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-
   margin-bottom: 24px;
+}
+
+.category-title {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  margin-bottom: 4px;
+
+  @include respond(tablet) {
+    @include h4;
+  }
 }
 
 .product-count {
   color: $color-secondary;
+
   @include body-text;
 }

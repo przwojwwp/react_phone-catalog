@@ -16,6 +16,10 @@
 
   flex: 1;
 
+  @include respond(tablet) {
+    width: calc(100% - 2 * $padding-inline-tablet);
+  }
+
   > section {
     margin-top: $section-gap-mobile;
   }
