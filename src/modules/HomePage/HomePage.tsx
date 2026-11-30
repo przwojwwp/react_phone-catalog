@@ -25,9 +25,9 @@ export const HomePage = () => {
 
   const latestYear = Math.max(...products.map(product => product.year));
 
-  const brandNewModels = [...products].filter(
-    product => product.year === latestYear,
-  );
+  const brandNewModels = [...products]
+    .filter(product => product.year === latestYear)
+    .sort((a, b) => a.price - b.price);
 
   // prettier-ignore
   const hotPrices = [...products].sort(
@@ -35,20 +35,18 @@ export const HomePage = () => {
   );
 
   return (
-    <>
-      <h1 className="visually-hidden">Product Catalog</h1>
-      <h2 className={styles.title}>Welcome to Nice Gadgets store!</h2>
-      <PicturesSlider />
-      <ProductSlider
-        title={
-          <>
-            Brand New <br /> Models
-          </>
-        }
-        products={brandNewModels}
-      />
+    <div className={styles.homePage}>
+      <section className={styles.hero}>
+        <h1 className={styles.title}>Welcome to Nice Gadgets store!</h1>
+
+        <PicturesSlider />
+      </section>
+
+      <ProductSlider title={<>Brand New Models</>} products={brandNewModels} />
+
       <ShopByCategory products={products} />
+
       <ProductSlider title={<>Hot Prices</>} products={hotPrices} hotPrice />
-    </>
+    </div>
   );
 };

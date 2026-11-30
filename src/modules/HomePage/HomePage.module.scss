@@ -1,3 +1,21 @@
+.homePage {
+  > section + section {
+    margin-top: $section-gap-mobile;
+  }
+
+  @include respond(tablet) {
+    > section + section {
+      margin-top: $section-gap-tablet;
+    }
+  }
+
+  @include respond(desktop) {
+    > section + section {
+      margin-top: $section-gap-desktop;
+    }
+  }
+}
+
 .title {
   margin: 24px auto;
 
