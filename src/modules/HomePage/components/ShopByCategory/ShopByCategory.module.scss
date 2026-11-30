@@ -5,7 +5,7 @@
   @include respond(tablet) {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 24px 16px;
   }
 }
 
@@ -14,13 +14,15 @@
 }
 
 .category-container {
-  margin: 24px 0 32px;
+  margin: 24px 0 8px;
+  gap: 24px;
 
   &:last-child {
     margin-bottom: 0;
   }
 
   @include respond(tablet) {
+    margin: 0;
     flex: 1;
     min-width: 0;
   }
@@ -30,14 +32,18 @@
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 24px;
+  border-radius: 8px;
+
+  @include respond(desktop) {
+    border-radius: 0;
+  }
 }
 
 .category-title {
   display: flex;
   align-items: center;
   height: 26px;
-  margin-bottom: 4px;
+  margin-top: 24px;
 
   @include respond(tablet) {
     @include h4;
@@ -46,6 +52,7 @@
 
 .product-count {
   color: $color-secondary;
+  margin-top: 4px;
 
   @include body-text;
 }

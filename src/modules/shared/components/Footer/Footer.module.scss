@@ -16,6 +16,10 @@
     height: 96px;
     padding: 32px;
   }
+
+  @include respond(desktop) {
+    margin-top: 80px;
+  }
 }
 
 .wrapper {
