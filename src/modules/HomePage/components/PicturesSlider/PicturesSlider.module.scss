@@ -10,9 +10,14 @@
   user-select: none;
 
   @include respond(tablet) {
+    display: flex;
     margin-inline: 0;
-    aspect-ratio: 490 / 189;
+    aspect-ratio: 592 / 221;
     border-radius: $radius-md;
+  }
+
+  @include respond(desktop) {
+    aspect-ratio: 1136 / 432;
   }
 }
 
@@ -24,6 +29,10 @@
 
   @include respond(tablet) {
     aspect-ratio: 490 / 189;
+  }
+
+  @include respond(desktop) {
+    aspect-ratio: 1040 / 400;
   }
 
   &.no-transition {

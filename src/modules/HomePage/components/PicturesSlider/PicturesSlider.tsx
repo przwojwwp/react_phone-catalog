@@ -2,21 +2,15 @@ import cn from 'classnames';
 import styles from './PicturesSlider.module.scss';
 import { useInfinitySlider } from './hooks/useInfinitySlider';
 import { useIsMobile } from '@/modules/shared/hooks';
+import {
+  MOBILE_SLIDER_IMAGES,
+  DESKTOP_SLIDER_IMAGES,
+} from './slider.constants';
 
 export const PicturesSlider = () => {
   const isMobile = useIsMobile();
 
-  const images = isMobile
-    ? [
-        '/img/banner-home-page-mobile-1.png',
-        '/img/cart-is-empty.png',
-        '/img/page-not-found.png',
-      ]
-    : [
-        '/img/banner-home-page-wide-1.png',
-        '/img/banner-phones.png',
-        '/img/banner-tablets.png',
-      ];
+  const images = isMobile ? MOBILE_SLIDER_IMAGES : DESKTOP_SLIDER_IMAGES;
 
   const {
     slides,

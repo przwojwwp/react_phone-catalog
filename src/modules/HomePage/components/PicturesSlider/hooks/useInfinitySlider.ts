@@ -6,7 +6,7 @@ import {
   clamp,
   clampFiniteIndex,
   getNormalizedLoopIndex,
-} from './slider.utils';
+} from '../utils/slider.utils';
 
 type Options = {
   images: string[];
@@ -78,7 +78,9 @@ export const useInfinitySlider = ({
     (nextIndex: number) => {
       if (!length || isTransitioningRef.current) return false;
 
-      const resolved = hasLoop ? nextIndex : clampFiniteIndex(nextIndex, length);
+      const resolved = hasLoop
+        ? nextIndex
+        : clampFiniteIndex(nextIndex, length);
 
       if (resolved === indexRef.current) return false;
       isTransitioningRef.current = true;
@@ -102,24 +104,39 @@ export const useInfinitySlider = ({
   // ================= TRANSITION =================
   const onTransitionEnd = useCallback(() => {
     if (!isTransitioningRef.current) return;
-    if (!hasLoop) { isTransitioningRef.current = false; return; }
+    if (!hasLoop) {
+      isTransitioningRef.current = false;
+      return;
+    }
 
     if (index <= 0 || index >= slides.length - 1) {
       finishImmediateJump(getNormalizedLoopIndex(index, length));
-    }
-    else isTransitioningRef.current = false;
-  }, [finishImmediateJump, getNormalizedLoopIndex, hasLoop, index, length, slides.length]);
+    } else isTransitioningRef.current = false;
+  }, [
+    finishImmediateJump,
+    getNormalizedLoopIndex,
+    hasLoop,
+    index,
+    length,
+    slides.length,
+  ]);
 
   // ================= NAV =================
-  const runNavTransition = useCallback((nextIndex: number) => {
-    stopAutoplay();
-    startAnimatedTransition(nextIndex);
-    startAutoplay();
-  }, [startAnimatedTransition, startAutoplay, stopAutoplay]);
+  const runNavTransition = useCallback(
+    (nextIndex: number) => {
+      stopAutoplay();
+      startAnimatedTransition(nextIndex);
+      startAutoplay();
+    },
+    [startAnimatedTransition, startAutoplay, stopAutoplay],
+  );
 
-  const goTo = useCallback((dot: number) => {
-    runNavTransition(hasLoop ? dot + 1 : dot);
-  }, [hasLoop, runNavTransition]);
+  const goTo = useCallback(
+    (dot: number) => {
+      runNavTransition(hasLoop ? dot + 1 : dot);
+    },
+    [hasLoop, runNavTransition],
+  );
 
   const nextSlide = useCallback(() => {
     runNavTransition(indexRef.current + 1);
@@ -136,7 +153,14 @@ export const useInfinitySlider = ({
     : 0;
 
   // ================= SWIPE =================
-  const { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, dragOffset, isDraggingRef } = useSliderSwipe({
+  const {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel,
+    dragOffset,
+    isDraggingRef,
+  } = useSliderSwipe({
     containerRef,
     isTransitioningRef,
     startAnimatedTransition,
