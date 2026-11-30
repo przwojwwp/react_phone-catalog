@@ -1,18 +1,25 @@
 .item {
+  $border-width: 1px;
+
   width: 212px;
   height: 439px;
   list-style: none;
-  padding: 32px;
+  padding: calc(32px - $border-width);
   display: flex;
   justify-content: space-between;
   flex-direction: column;
-  border: 1px solid $color-light-border;
+  border: $border-width solid $color-light-border;
   gap: 8px;
   border-radius: $radius-md;
 
   @include respond(tablet) {
     width: 237px;
     height: 512px;
+  }
+
+  @include respond(desktop) {
+    width: 272px;
+    height: 506px;
   }
 }
 
@@ -25,6 +32,11 @@
   @include respond(tablet) {
     width: 173px;
     height: 181px;
+  }
+
+  @include respond(desktop) {
+    width: 208px;
+    height: 196px;
   }
 
   @include hover-scale;
