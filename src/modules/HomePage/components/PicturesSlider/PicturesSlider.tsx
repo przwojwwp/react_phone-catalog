@@ -1,7 +1,9 @@
 import cn from 'classnames';
 import styles from './PicturesSlider.module.scss';
+
 import { useInfinitySlider } from './hooks/useInfinitySlider';
 import { useIsMobile } from '@/modules/shared/hooks';
+import { ArrowButton } from '@/modules/shared/components/ArrowButton';
 import {
   MOBILE_SLIDER_IMAGES,
   DESKTOP_SLIDER_IMAGES,
@@ -18,6 +20,8 @@ export const PicturesSlider = () => {
     withTransition,
     onTransitionEnd,
     goTo,
+    prevSlide,
+    nextSlide,
     activeDot,
     containerRef,
     onPointerDown,
@@ -27,43 +31,69 @@ export const PicturesSlider = () => {
     dragOffset,
   } = useInfinitySlider({
     autoplayMs: 5000,
-    startDot: 0,
     images,
   });
 
   return (
-    <div
-      ref={containerRef}
-      className={styles['pictures-slider']}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerCancel}
-    >
-      <div
-        className={cn(styles['slider-track'], {
-          [styles['no-transition']]: !withTransition,
-        })}
-        style={{
-          transform: `translateX(calc(-${index * 100}% + ${dragOffset}px))`,
-        }}
-        onTransitionEnd={onTransitionEnd}
-      >
-        {slides.map((slide, i) => (
-          <div key={slide.key} className={styles.slide}>
-            <img src={slide.src} alt={`slide=${i}`} draggable={false} />
+    <div className={styles['pictures-slider']}>
+      <div className={styles['slider-layout']}>
+        <div className={styles['slider-button']}>
+          <ArrowButton
+            direction="left"
+            ariaLabel="Previous slide"
+            variant="banner"
+            onClick={prevSlide}
+          />
+        </div>
+
+        <div
+          ref={containerRef}
+          className={styles['slider-viewport']}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+        >
+          <div
+            className={cn(styles['slider-track'], {
+              [styles['no-transition']]: !withTransition,
+            })}
+            style={{
+              transform: `translateX(calc(-${index * 100}% + ${dragOffset}px))`,
+            }}
+            onTransitionEnd={onTransitionEnd}
+          >
+            {slides.map(slide => (
+              <div key={slide.key} className={styles.slide}>
+                <img src={slide.src} alt="" draggable={false} />
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className={styles['slider-button']}>
+          <ArrowButton
+            direction="right"
+            ariaLabel="Next slide"
+            variant="banner"
+            onClick={nextSlide}
+          />
+        </div>
       </div>
 
       <div className={styles.dots}>
         {images.map((src, i) => (
-          <span key={`dot-${i}-${src}`} className={styles['dot-container']}>
+          <div key={src} className={styles['dot-container']}>
             <button
-              className={cn(styles.dot, { [styles.active]: i === activeDot })}
+              type="button"
+              className={cn(styles.dot, {
+                [styles.active]: i === activeDot,
+              })}
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === activeDot ? 'true' : undefined}
               onClick={() => goTo(i)}
             />
-          </span>
+          </div>
         ))}
       </div>
     </div>
