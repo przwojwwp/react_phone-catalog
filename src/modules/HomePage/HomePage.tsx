@@ -1,27 +1,13 @@
 import { PicturesSlider } from './components/PicturesSlider';
 import { ShopByCategory } from './components/ShopByCategory';
-
-import styles from './HomePage.module.scss';
-import { useEffect, useState } from 'react';
 import { ProductSlider } from '../shared/components/ProductSlider';
 
+import { useProducts } from '../HomePage/hooks/useProducts';
+
+import styles from './HomePage.module.scss';
+
 export const HomePage = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch('api/products.json');
-        const data = await response.json();
-
-        setProducts(data);
-      } catch (error) {
-        console.error('Error fetching products:', error);
-      }
-    };
-
-    fetchProducts();
-  }, []);
+  const { products } = useProducts();
 
   const latestYear = Math.max(...products.map(product => product.year));
 
@@ -29,9 +15,8 @@ export const HomePage = () => {
     .filter(product => product.year === latestYear)
     .sort((a, b) => a.price - b.price);
 
-  // prettier-ignore
   const hotPrices = [...products].sort(
-    (a, b) => (b.fullPrice - b.price) - (a.fullPrice - a.price),
+    (a, b) => b.fullPrice - b.price - (a.fullPrice - a.price),
   );
 
   return (

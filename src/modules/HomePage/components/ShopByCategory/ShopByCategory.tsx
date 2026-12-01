@@ -21,7 +21,7 @@ export const ShopByCategory = ({ products }: { products: Product[] }) => {
       <div className={styles['category-container']}>
         <Link to="/category">
           <img
-            src="/img/phones.png"
+            src="img/phones.png"
             className={styles['category-image']}
             alt="Phones"
           />
@@ -32,7 +32,7 @@ export const ShopByCategory = ({ products }: { products: Product[] }) => {
       <div className={styles['category-container']}>
         <Link to="/category">
           <img
-            src="/img/tablets.png"
+            src="img/tablets.png"
             className={styles['category-image']}
             alt="Tablets"
           />
@@ -43,7 +43,7 @@ export const ShopByCategory = ({ products }: { products: Product[] }) => {
       <div className={styles['category-container']}>
         <Link to="/category">
           <img
-            src="/img/accessories.png"
+            src="img/accessories.png"
             className={styles['category-image']}
             alt="Accessories"
           />
