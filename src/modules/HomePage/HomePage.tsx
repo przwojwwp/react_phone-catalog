@@ -5,19 +5,24 @@ import { ProductSlider } from '../shared/components/ProductSlider';
 import { useProducts } from '../HomePage/hooks/useProducts';
 
 import styles from './HomePage.module.scss';
+import { useMemo } from 'react';
 
 export const HomePage = () => {
   const { products } = useProducts();
 
-  const latestYear = Math.max(...products.map(product => product.year));
+  const brandNewModels = useMemo(() => {
+    const latestYear = Math.max(...products.map(product => product.year));
 
-  const brandNewModels = [...products]
-    .filter(product => product.year === latestYear)
-    .sort((a, b) => a.price - b.price);
+    return products
+      .filter(product => product.year === latestYear)
+      .sort((a, b) => a.price - b.price);
+  }, [products]);
 
-  const hotPrices = [...products].sort(
-    (a, b) => b.fullPrice - b.price - (a.fullPrice - a.price),
-  );
+  const hotPrices = useMemo(() => {
+    return products.toSorted(
+      (a, b) => b.fullPrice - b.price - (a.fullPrice - a.price),
+    );
+  }, [products]);
 
   return (
     <div className={styles.homePage}>
