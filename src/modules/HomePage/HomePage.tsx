@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import { PicturesSlider } from './components/PicturesSlider';
 import { ShopByCategory } from './components/ShopByCategory';
 import { ProductSlider } from '../shared/components/ProductSlider';
@@ -5,7 +7,6 @@ import { ProductSlider } from '../shared/components/ProductSlider';
 import { useProducts } from './hooks/useProducts';
 
 import styles from './HomePage.module.scss';
-import { useMemo } from 'react';
 
 export const HomePage = () => {
   const { products } = useProducts();
@@ -32,11 +33,11 @@ export const HomePage = () => {
         <PicturesSlider />
       </section>
 
-      <ProductSlider title={<>Brand New Models</>} products={brandNewModels} />
+      <ProductSlider title="Brand New Models" products={brandNewModels} />
 
       <ShopByCategory products={products} />
 
-      <ProductSlider title={<>Hot Prices</>} products={hotPrices} hotPrice />
+      <ProductSlider title="Hot Prices" products={hotPrices} hotPrice />
     </div>
   );
 };

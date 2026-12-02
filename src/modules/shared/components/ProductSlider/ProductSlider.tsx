@@ -4,7 +4,7 @@ import { ProductList } from '../ProductList';
 import styles from './ProductSlider.module.scss';
 
 type ProductSliderProps = {
-  title: React.ReactNode;
+  title: string;
   products: Product[];
   hotPrice?: boolean;
 };
