@@ -3,6 +3,7 @@
 
   width: 212px;
   height: 439px;
+  flex-shrink: 0;
   list-style: none;
   padding: calc(32px - $border-width);
   display: flex;

@@ -2,7 +2,7 @@ import { PicturesSlider } from './components/PicturesSlider';
 import { ShopByCategory } from './components/ShopByCategory';
 import { ProductSlider } from '../shared/components/ProductSlider';
 
-import { useProducts } from '../HomePage/hooks/useProducts';
+import { useProducts } from './hooks/useProducts';
 
 import styles from './HomePage.module.scss';
 import { useMemo } from 'react';
