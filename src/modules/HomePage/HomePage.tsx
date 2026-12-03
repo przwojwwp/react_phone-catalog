@@ -37,7 +37,7 @@ export const HomePage = () => {
 
       <ShopByCategory products={products} />
 
-      <ProductSlider title="Hot Prices" products={hotPrices} hotPrice />
+      <ProductSlider title="Hot Prices" products={hotPrices} showFullPrice />
     </div>
   );
 };

@@ -6,13 +6,13 @@ import styles from './ProductSlider.module.scss';
 type ProductSliderProps = {
   title: string;
   products: Product[];
-  hotPrice?: boolean;
+  showFullPrice?: boolean;
 };
 
 export const ProductSlider = ({
   title,
   products,
-  hotPrice,
+  showFullPrice,
 }: ProductSliderProps) => {
   const [index, setIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(1);
@@ -57,7 +57,7 @@ export const ProductSlider = ({
         products={products}
         index={index}
         onVisibleCardsChange={setVisibleCards}
-        hotPrice={hotPrice}
+        showFullPrice={showFullPrice}
       />
     </section>
   );

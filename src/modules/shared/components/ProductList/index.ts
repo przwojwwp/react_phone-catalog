@@ -1,1 +1,1 @@
-export * from './ProductList';
+export * from '../ProductImage/ProductList';

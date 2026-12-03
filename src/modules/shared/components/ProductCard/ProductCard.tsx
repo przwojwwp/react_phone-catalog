@@ -1,33 +1,38 @@
 import { Link } from 'react-router-dom';
 import styles from './ProductCard.module.scss';
 import HeartIcon from '@/assets/icons/heart.svg?react';
-import { ProductImage } from './components';
+import { ProductImage } from '../ProductImage';
 
 type ProductCardProps = {
   product: Product;
-  hotPrice?: boolean;
+  showFullPrice?: boolean;
 };
 
 export const ProductCard = ({
   product,
-  hotPrice = false,
+  showFullPrice = false,
 }: ProductCardProps) => {
+  const specs = [
+    { label: 'Screen', value: product.screen },
+    { label: 'Capacity', value: product.capacity },
+    { label: 'RAM', value: product.ram },
+  ];
+
   return (
-    <li key={product.id} className={styles.item}>
+    <li className={styles.item}>
       <Link to={`/products/${product.itemId}`}>
-        <div className={styles['image-container']}>
-          <ProductImage
-            src={`${product.image}`}
-            alt={product.name}
-            className={styles.image}
-          />
-        </div>
+        <ProductImage
+          src={product.image}
+          alt={product.name}
+          className={styles.image}
+        />
       </Link>
+
       <h3 className={styles.name}>{product.name}</h3>
 
       <div className={styles.prices}>
         <span className={styles.price}>${product.price}</span>
-        {hotPrice && (
+        {showFullPrice && (
           <span className={`${styles.price} ${styles['full-price']}`}>
             ${product.fullPrice}
           </span>
@@ -36,21 +41,14 @@ export const ProductCard = ({
       <hr className={styles.divider} aria-hidden="true" />
 
       <dl className={styles.specs}>
-        <div className={styles.spec}>
-          <dt>Screen</dt>
-          <dd>{product.screen}</dd>
-        </div>
-
-        <div className={styles.spec}>
-          <dt>Capacity</dt>
-          <dd>{product.capacity}</dd>
-        </div>
-
-        <div className={styles.spec}>
-          <dt>RAM</dt>
-          <dd>{product.ram}</dd>
-        </div>
+        {specs.map(({ label, value }) => (
+          <div key={label} className={styles.spec}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
       </dl>
+
       <footer className={styles.actions}>
         <button type="button" className={styles['add-to-cart-button']}>
           Add to cart

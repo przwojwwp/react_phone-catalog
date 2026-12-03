@@ -21,7 +21,6 @@ export const ProductImage = ({ src, alt, className }: ProductImageProps) => {
     const image = new Image();
 
     image.crossOrigin = 'anonymous';
-    image.src = src;
 
     image.onload = () => {
       const sourceCanvas = document.createElement('canvas');
@@ -48,7 +47,7 @@ export const ProductImage = ({ src, alt, className }: ProductImageProps) => {
       let maxX = -1;
       let maxY = -1;
 
-      const alphaTreshhold = 10;
+      const alphaThreshold = 10;
 
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
@@ -56,7 +55,7 @@ export const ProductImage = ({ src, alt, className }: ProductImageProps) => {
 
           const alpha = data[index + 3];
 
-          if (alpha > alphaTreshhold) {
+          if (alpha > alphaThreshold) {
             minX = Math.min(minX, x);
             minY = Math.min(minY, y);
 
@@ -109,6 +108,17 @@ export const ProductImage = ({ src, alt, className }: ProductImageProps) => {
         renderedWidth,
         renderedHeight,
       );
+    };
+
+    image.onerror = () => {
+      console.error(`Failed to load product image: ${src}`);
+    };
+
+    image.src = src;
+
+    return () => {
+      image.onload = null;
+      image.onerror = null;
     };
   }, [src]);
 
