@@ -9,8 +9,13 @@ export const HeaderActions = () => {
 
   return (
     <div className={styles['header-actions']}>
-      <button className={styles['burger-menu-button']} onClick={open}>
-        <BurgerIcon />
+      <button
+        type="button"
+        className={styles['burger-menu-button']}
+        onClick={open}
+        aria-label="Open menu"
+      >
+        <BurgerIcon aria-hidden="true" />
       </button>
 
       <UtilityIcons className={styles.icon} />

@@ -1,4 +1,10 @@
-import { createContext, ReactNode, useContext, useState } from 'react';
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useState,
+} from 'react';
 
 type MobileMenuContextType = {
   isOpen: boolean;
@@ -11,8 +17,8 @@ const MobileMenuContext = createContext<MobileMenuContextType | null>(null);
 export const MobileMenuProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const open = () => setIsOpen(true);
-  const close = () => setIsOpen(false);
+  const open = useCallback(() => setIsOpen(true), []);
+  const close = useCallback(() => setIsOpen(false), []);
 
   return (
     <MobileMenuContext.Provider value={{ isOpen, open, close }}>
@@ -23,6 +29,10 @@ export const MobileMenuProvider = ({ children }: { children: ReactNode }) => {
 
 export const useMobileMenu = () => {
   const context = useContext(MobileMenuContext);
-  if (!context) throw new Error('useMobileMenu must be used inside provider');
+
+  if (!context) {
+    throw new Error('useMobileMenu must be used inside provider');
+  }
+
   return context;
 };

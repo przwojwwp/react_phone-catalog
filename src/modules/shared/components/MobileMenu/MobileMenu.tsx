@@ -13,7 +13,10 @@ export const MobileMenu = () => {
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    if (!isMobile && isOpen) close();
+    if (!isMobile && isOpen) {
+      close();
+      return;
+    }
 
     if (isOpen) {
       document.body.classList.add('no-scroll');
@@ -22,20 +25,28 @@ export const MobileMenu = () => {
     return () => {
       document.body.classList.remove('no-scroll');
     };
-  }, [isMobile, isOpen]);
+  }, [isMobile, isOpen, close]);
 
   return (
     <div className={`${styles.menu} ${isOpen ? styles.open : ''}`}>
       <div className={styles.header}>
-        <Logo />
-        <button className={styles['close-icon']} onClick={close}>
-          <CloseIcon />
+        <Logo variant="menu" />
+        <button
+          type="button"
+          className={styles['close-icon']}
+          onClick={close}
+          aria-label="Close menu"
+        >
+          <CloseIcon aria-hidden="true" />
         </button>
       </div>
 
-      <div className={styles['mobile-navigation']}>
+      <nav
+        className={styles['mobile-navigation']}
+        aria-label="Mobile navigation"
+      >
         <NavLinks onItemClick={close} />
-      </div>
+      </nav>
       <div className={styles['menu-actions']}>
         <UtilityIcons className={styles['utility-icon']} onItemClick={close} />
       </div>

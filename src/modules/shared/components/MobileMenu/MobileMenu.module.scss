@@ -8,11 +8,21 @@
   height: 100vh;
 
   background-color: $color-white;
+
+  visibility: hidden;
   transform: translateX(-100%);
-  transition: transform $animation-duration-menu ease-in-out;
+
+  transition:
+    transform $animation-duration-menu ease-in-out,
+    visibility 0s linear $animation-duration-menu;
 
   &.open {
+    visibility: visible;
     transform: translateX(0);
+
+    transition:
+      transform $animation-duration-menu ease-in-out,
+      visibility 0s linear 0s;
   }
 }
 

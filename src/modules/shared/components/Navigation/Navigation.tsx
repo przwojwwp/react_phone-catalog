@@ -3,7 +3,7 @@ import { NavLinks } from '../NavLinks';
 
 export const Navigation = () => {
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Main navigation">
       <NavLinks />
     </nav>
   );

@@ -6,7 +6,7 @@ export const Footer = () => {
   return (
     <div className={styles.footer}>
       <div className={styles.wrapper}>
-        <Logo isFooter={true} />
+        <Logo variant="footer" />
         <div className={styles.links}>
           <a
             href="https://github.com/przwojwwp/react_phone-catalog/tree/develop"
