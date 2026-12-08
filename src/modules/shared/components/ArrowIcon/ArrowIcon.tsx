@@ -1,4 +1,5 @@
 import ArrowSvg from '@/assets/icons/arrow.svg?react';
+import cn from 'classnames';
 
 import styles from './ArrowIcon.module.scss';
 
@@ -9,13 +10,10 @@ type ArrowIconProps = {
   className?: string;
 };
 
-export const ArrowIcon = ({
-  direction = 'up',
-  className = '',
-}: ArrowIconProps) => {
+export const ArrowIcon = ({ direction = 'up', className }: ArrowIconProps) => {
   return (
     <ArrowSvg
-      className={`${styles.icon} ${styles[direction]} ${className}`}
+      className={cn(styles.icon, styles[direction], className)}
       aria-hidden="true"
     />
   );

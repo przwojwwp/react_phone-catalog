@@ -15,8 +15,8 @@
 
   cursor: pointer;
 
-  &:hover:not(:disabled) {
-    @include hover-only {
+  @include hover-only {
+    &:hover:not(:disabled) {
       border-color: $color-primary;
     }
   }
@@ -29,9 +29,7 @@
 }
 
 .banner {
-  width: 32px;
   height: 100%;
   flex-shrink: 0;
-
   border-radius: 48px;
 }

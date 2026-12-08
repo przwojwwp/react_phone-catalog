@@ -8,7 +8,7 @@ type ArrowButtonProps = {
   ariaLabel: string;
   variant?: 'default' | 'banner';
   disabled?: boolean;
-  onClick?: () => void;
+  onClick: () => void;
 };
 
 export const ArrowButton = ({
