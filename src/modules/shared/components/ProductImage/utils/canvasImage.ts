@@ -72,10 +72,20 @@ export const renderImage = (
 
   const dpr = window.devicePixelRatio || 1;
 
-  canvas.width = Math.round(targetWidth * dpr);
-  canvas.height = Math.round(targetHeight * dpr);
+  const pixelWidth = Math.round(targetWidth * dpr);
+  const pixelHeight = Math.round(targetHeight * dpr);
 
-  context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.width = pixelWidth;
+  canvas.height = pixelHeight;
+
+  context.setTransform(
+    pixelWidth / targetWidth,
+    0,
+    0,
+    pixelWidth / targetWidth,
+    0,
+    0,
+  );
 
   const scale = Math.min(targetWidth / cropWidth, targetHeight / cropHeight);
 

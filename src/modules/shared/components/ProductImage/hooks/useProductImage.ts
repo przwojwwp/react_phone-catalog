@@ -26,7 +26,11 @@ export const useProductImage = (src: string) => {
         if (!bounds) return;
 
         const render = () => {
-          renderImage(canvas, context, image, bounds);
+          try {
+            renderImage(canvas, context, image, bounds);
+          } catch (error) {
+            console.error(`Failed to render product image: ${src}`, error);
+          }
         };
 
         render();
