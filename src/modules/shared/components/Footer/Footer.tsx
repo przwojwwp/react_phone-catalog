@@ -4,10 +4,10 @@ import styles from './Footer.module.scss';
 
 export const Footer = () => {
   return (
-    <div className={styles.footer}>
+    <footer className={styles.footer}>
       <div className={styles.wrapper}>
         <Logo variant="footer" />
-        <div className={styles.links}>
+        <nav className={styles.links} aria-label="Footer navigation">
           <a
             href="https://github.com/przwojwwp/react_phone-catalog/tree/develop"
             target="_blank"
@@ -19,11 +19,11 @@ export const Footer = () => {
           <a href="Rights" target="_blank">
             Rights
           </a>
-        </div>
+        </nav>
         <div className={styles['back-to-top-container']}>
           <BackToTop />
         </div>
       </div>
-    </div>
+    </footer>
   );
 };

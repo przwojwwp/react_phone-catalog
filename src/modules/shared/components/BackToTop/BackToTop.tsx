@@ -4,9 +4,13 @@ import styles from './BackToTop.module.scss';
 
 export const BackToTop = () => {
   const handleClick = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
     });
   };
 
@@ -18,7 +22,7 @@ export const BackToTop = () => {
     >
       <span className={styles.label}>Back to top</span>
 
-      <span className={styles['icon-container']} aria-hidden="true">
+      <span className={styles['icon-container']}>
         <ArrowIcon direction="up" />
       </span>
     </button>
