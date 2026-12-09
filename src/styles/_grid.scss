@@ -9,10 +9,8 @@ $grid-columns-mobile: 4;
 $grid-columns-tablet: 12;
 
 // Desktop (≥1200px)
-$grid-columns-amount-desktop: 24;
-$grid-gutter-amount-desktop: $grid-columns-amount-desktop - 1;
+$grid-columns-desktop: 24;
+$grid-gutters-desktop: $grid-columns-desktop - 1;
 
-$grid-container-width-desktop: (
-    $grid-columns-amount-desktop * $grid-column-width
-  ) +
-  ($grid-gutter-amount-desktop * $grid-gutter);
+$grid-container-width-desktop: ($grid-columns-desktop * $grid-column-width) +
+  ($grid-gutters-desktop * $grid-gutter);
