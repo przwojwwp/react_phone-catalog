@@ -1,5 +1,5 @@
 .pictures-slider {
-  margin-inline: -16px;
+  margin-inline: -$padding-inline-mobile;
 
   @include respond(tablet) {
     margin-inline: 0;

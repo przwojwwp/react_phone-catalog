@@ -31,7 +31,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: $radius-md;
 
   @include respond(desktop) {
     border-radius: 0;
