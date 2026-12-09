@@ -4,16 +4,14 @@ $color-secondary-accent: #f447af;
 $color-primary: #0f0f11;
 $color-secondary: #89939a;
 $color-icons: #b4bdc3;
+$color-medium-border: $color-icons;
 $color-elements: #e2e6e9;
-$color-light-border: #e2e6e9;
-$color-medium-border: #b4bdc3;
+$color-light-border: $color-elements;
 $color-hover: #fafbfc;
-$color-background: #fafbfc;
+$color-background: $color-hover;
 $color-white: #ffffff;
 $color-green: #27ae60;
 $color-red: #eb5757;
-
-$color-background-transparent: transparent;
 
 // ==== LAYERS ====
 $z-base: 0;
