@@ -13,8 +13,6 @@
 
   cursor: pointer;
 
-  transition: color $animation-duration-hover ease;
-
   @include hover-only {
     &:hover {
       color: $color-primary;

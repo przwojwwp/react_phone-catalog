@@ -8,8 +8,6 @@
   text-decoration: none;
   color: $color-secondary;
 
-  transition: color $animation-duration-hover ease;
-
   &::after {
     content: '';
     position: absolute;

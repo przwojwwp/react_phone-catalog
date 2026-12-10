@@ -23,7 +23,7 @@
     display: none;
   }
 
-  @include hover-scale;
+  @include hover-scale($target: svg);
 }
 
 .icon {
@@ -40,11 +40,9 @@
   svg {
     width: 16px;
     height: 16px;
-
-    transition: transform $animation-duration-hover ease;
   }
 
-  @include hover-scale;
+  @include hover-scale($target: svg);
 
   @include respond(tablet) {
     display: flex;

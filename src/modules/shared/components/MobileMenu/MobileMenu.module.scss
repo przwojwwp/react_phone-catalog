@@ -45,7 +45,7 @@
   background-color: $color-white;
   box-shadow: $shadow-border-left;
 
-  @include hover-scale;
+  @include hover-scale($target: svg);
 }
 
 .mobile-navigation {
