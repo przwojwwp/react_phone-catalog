@@ -25,6 +25,13 @@
       transform $animation-duration-menu ease-in-out,
       visibility 0s linear 0s;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &.open {
+      transition: none;
+    }
+  }
 }
 
 .header {

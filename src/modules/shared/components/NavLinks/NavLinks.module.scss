@@ -20,7 +20,9 @@
     transform: scaleX(0);
     transform-origin: center;
 
-    transition: transform $animation-duration-hover ease;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform $animation-duration-hover ease;
+    }
   }
 
   @include hover-only {
