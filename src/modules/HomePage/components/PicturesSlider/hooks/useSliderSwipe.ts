@@ -13,7 +13,7 @@ import {
 type UseSliderSwipeParams = {
   containerRef: RefObject<HTMLDivElement | null>;
   isTransitioningRef: MutableRefObject<boolean>;
-  startAnimatedTransition: (nextIndex: number) => boolean;
+  startTransition: (nextIndex: number) => boolean;
   indexRef: MutableRefObject<number>;
   setWithTransition: Dispatch<SetStateAction<boolean>>;
   stopAutoplay: () => void;
@@ -24,7 +24,7 @@ type UseSliderSwipeParams = {
 export const useSliderSwipe = ({
   containerRef,
   isTransitioningRef,
-  startAnimatedTransition,
+  startTransition,
   indexRef,
   setWithTransition,
   stopAutoplay,
@@ -48,90 +48,110 @@ export const useSliderSwipe = ({
     }
   }, []);
 
-  useEffect(() => () => {
-    cancelMoveFrame();
-  }, [cancelMoveFrame]);
+  useEffect(
+    () => () => {
+      cancelMoveFrame();
+    },
+    [cancelMoveFrame],
+  );
 
-  const onPointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (isTransitioningRef.current) return;
+  const onPointerDown = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (isTransitioningRef.current) return;
 
-    const el = containerRef.current;
-    if (!el) return;
+      const el = containerRef.current;
+      if (!el) return;
 
-    pointerIdRef.current = e.pointerId;
+      pointerIdRef.current = e.pointerId;
 
-    try {
-      el.setPointerCapture(e.pointerId);
-    } catch {}
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {}
 
-    widthRef.current = el.clientWidth || 1;
-    startXRef.current = e.clientX;
-    startYRef.current = e.clientY;
-    startTimeRef.current = performance.now();
-    isDraggingRef.current = false;
-    cancelMoveFrame();
-    pendingDragOffsetRef.current = 0;
-    setDragOffset(0);
-    setWithTransition(false);
-    stopAutoplay();
-  }, [cancelMoveFrame, containerRef, isTransitioningRef, setWithTransition, stopAutoplay]);
+      widthRef.current = el.clientWidth || 1;
+      startXRef.current = e.clientX;
+      startYRef.current = e.clientY;
+      startTimeRef.current = performance.now();
+      isDraggingRef.current = false;
+      cancelMoveFrame();
+      pendingDragOffsetRef.current = 0;
+      setDragOffset(0);
+      setWithTransition(false);
+      stopAutoplay();
+    },
+    [
+      cancelMoveFrame,
+      containerRef,
+      isTransitioningRef,
+      setWithTransition,
+      stopAutoplay,
+    ],
+  );
 
-  const onPointerMove = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (pointerIdRef.current === null || e.pointerId !== pointerIdRef.current) return;
+  const onPointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (pointerIdRef.current === null || e.pointerId !== pointerIdRef.current)
+        return;
 
-    const dx = e.clientX - startXRef.current;
-    const dy = e.clientY - startYRef.current;
+      const dx = e.clientX - startXRef.current;
+      const dy = e.clientY - startYRef.current;
 
-    if (Math.abs(dy) > Math.abs(dx)) return; // soft check osi
+      if (Math.abs(dy) > Math.abs(dx)) return; // soft check osi
 
-    isDraggingRef.current = true;
-    pendingDragOffsetRef.current = clamp(dx, widthRef.current);
+      isDraggingRef.current = true;
+      pendingDragOffsetRef.current = clamp(dx, widthRef.current);
 
-    if (rafMoveRef.current === null) {
-      rafMoveRef.current = requestAnimationFrame(() => {
-        setDragOffset(pendingDragOffsetRef.current);
-        rafMoveRef.current = null;
-      });
-    }
-  }, [clamp]);
+      if (rafMoveRef.current === null) {
+        rafMoveRef.current = requestAnimationFrame(() => {
+          setDragOffset(pendingDragOffsetRef.current);
+          rafMoveRef.current = null;
+        });
+      }
+    },
+    [clamp],
+  );
 
-  const onPointerUp = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerId !== pointerIdRef.current) return;
+  const onPointerUp = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerId !== pointerIdRef.current) return;
 
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
+      try {
+        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {}
 
-    const dx = e.clientX - startXRef.current;
-    const dy = e.clientY - startYRef.current;
-    const dt = performance.now() - startTimeRef.current;
-    const velocity = dx / dt;
-    const thresholdPx = widthRef.current * 0.15;
+      const dx = e.clientX - startXRef.current;
+      const dy = e.clientY - startYRef.current;
+      const dt = performance.now() - startTimeRef.current;
+      const velocity = dx / dt;
+      const thresholdPx = widthRef.current * 0.15;
 
-    const isHorizontal = Math.abs(dx) > Math.abs(dy);
-    const isFlick = Math.abs(velocity) > 0.5;
-    const shouldSlide = isHorizontal && (Math.abs(dx) > thresholdPx || isFlick);
+      const isHorizontal = Math.abs(dx) > Math.abs(dy);
+      const isFlick = Math.abs(velocity) > 0.5;
+      const shouldSlide =
+        isHorizontal && (Math.abs(dx) > thresholdPx || isFlick);
 
-    pointerIdRef.current = null;
-    cancelMoveFrame();
-    pendingDragOffsetRef.current = 0;
-    setWithTransition(true);
+      pointerIdRef.current = null;
+      cancelMoveFrame();
+      pendingDragOffsetRef.current = 0;
+      setWithTransition(true);
 
-    if (shouldSlide) startAnimatedTransition(indexRef.current + (dx < 0 ? 1 : -1));
-    else isTransitioningRef.current = isDraggingRef.current;
+      if (shouldSlide) startTransition(indexRef.current + (dx < 0 ? 1 : -1));
+      else isTransitioningRef.current = isDraggingRef.current;
 
-    isDraggingRef.current = false;
-    setDragOffset(0);
-    startAutoplay();
-  }, [
-    cancelMoveFrame,
-    indexRef,
-    isTransitioningRef,
-    setWithTransition,
-    startAnimatedTransition,
-    startAutoplay,
-  ]);
+      isDraggingRef.current = false;
+      setDragOffset(0);
+      startAutoplay();
+    },
+    [
+      cancelMoveFrame,
+      indexRef,
+      isTransitioningRef,
+      setWithTransition,
+      startTransition,
+      startAutoplay,
+    ],
+  );
 
   const onPointerCancel = useCallback(() => {
     pointerIdRef.current = null;
@@ -144,5 +164,12 @@ export const useSliderSwipe = ({
     startAutoplay();
   }, [cancelMoveFrame, isTransitioningRef, setWithTransition, startAutoplay]);
 
-  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, dragOffset, isDraggingRef };
+  return {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel,
+    dragOffset,
+    isDraggingRef,
+  };
 };

@@ -78,21 +78,35 @@ export const useInfinitySlider = ({
     finishImmediateJump(nextIndex);
   }, [finishImmediateJump, getNormalizedLoopIndex, hasLoop, length]);
 
-  const startAnimatedTransition = useCallback(
+  const startTransition = useCallback(
     (nextIndex: number) => {
       if (!length || isTransitioningRef.current) return false;
 
-      const resolved = hasLoop
+      const resolvedIndex = hasLoop
         ? nextIndex
         : clampFiniteIndex(nextIndex, length);
 
-      if (resolved === indexRef.current) return false;
-      isTransitioningRef.current = true;
-      setWithTransition(true);
-      setIndex(resolved);
+      const targetIndex =
+        prefersReducedMotion && hasLoop
+          ? getNormalizedLoopIndex(resolvedIndex, length)
+          : resolvedIndex;
+
+      if (targetIndex === indexRef.current) return false;
+
+      const shouldAnimate = !prefersReducedMotion;
+
+      isTransitioningRef.current = shouldAnimate;
+      setWithTransition(shouldAnimate);
+
+      if (!shouldAnimate) {
+        indexRef.current = targetIndex;
+      }
+
+      setIndex(targetIndex);
+
       return true;
     },
-    [clampFiniteIndex, hasLoop, length],
+    [hasLoop, length, prefersReducedMotion],
   );
 
   // ================= AUTOPLAY =================
@@ -102,7 +116,7 @@ export const useInfinitySlider = ({
     slidesLength: slides.length,
     indexRef,
     normalizeIndex,
-    startAnimatedTransition,
+    startTransition,
   });
 
   // ================= TRANSITION =================
@@ -129,10 +143,10 @@ export const useInfinitySlider = ({
   const runNavTransition = useCallback(
     (nextIndex: number) => {
       stopAutoplay();
-      startAnimatedTransition(nextIndex);
+      startTransition(nextIndex);
       startAutoplay();
     },
-    [startAnimatedTransition, startAutoplay, stopAutoplay],
+    [startTransition, startAutoplay, stopAutoplay],
   );
 
   const goTo = useCallback(
@@ -167,7 +181,7 @@ export const useInfinitySlider = ({
   } = useSliderSwipe({
     containerRef,
     isTransitioningRef,
-    startAnimatedTransition,
+    startTransition,
     indexRef,
     setWithTransition,
     stopAutoplay,

@@ -1,4 +1,4 @@
-import { MutableRefObject, useCallback, useEffect, useRef } from 'react'
+import { MutableRefObject, useCallback, useEffect, useRef } from 'react';
 
 type UseSliderAutoplayParams = {
   autoplayMs?: number;
@@ -6,8 +6,8 @@ type UseSliderAutoplayParams = {
   slidesLength: number;
   indexRef: MutableRefObject<number>;
   normalizeIndex: () => void;
-  startAnimatedTransition: (nextIndex: number) => boolean;
-}
+  startTransition: (nextIndex: number) => boolean;
+};
 
 export const useSliderAutoplay = ({
   autoplayMs,
@@ -15,61 +15,60 @@ export const useSliderAutoplay = ({
   slidesLength,
   indexRef,
   normalizeIndex,
-  startAnimatedTransition,
+  startTransition,
 }: UseSliderAutoplayParams) => {
-    const intervalRef = useRef<number | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
-    const stopAutoplay = useCallback(() => {
-      if (intervalRef.current !== null) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    }, []);
+  const stopAutoplay = useCallback(() => {
+    if (intervalRef.current !== null) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
 
-    const startAutoplay = useCallback(() => {
-      if (!autoplayMs || !hasLoop) return;
+  const startAutoplay = useCallback(() => {
+    if (!autoplayMs || !hasLoop) return;
+    stopAutoplay();
+    intervalRef.current = window.setInterval(() => {
+      startTransition(indexRef.current + 1);
+    }, autoplayMs);
+  }, [autoplayMs, hasLoop, startTransition, stopAutoplay, indexRef]);
+
+  useEffect(() => {
+    if (!autoplayMs || !hasLoop) {
       stopAutoplay();
-      intervalRef.current = window.setInterval(() => {
-        startAnimatedTransition(indexRef.current + 1);
-      }, autoplayMs);
-    }, [autoplayMs, hasLoop, startAnimatedTransition, stopAutoplay, indexRef]);
+      return;
+    }
 
-
-    useEffect(() => {
-      if (!autoplayMs || !hasLoop) {
+    const run = () => {
+      if (document.hidden) {
         stopAutoplay();
         return;
       }
 
-      const run = () => {
-        if (document.hidden) {
-          stopAutoplay();
-          return;
-        }
+      if (indexRef.current <= 0 || indexRef.current >= slidesLength - 1) {
+        normalizeIndex();
+      }
 
-        if (indexRef.current <= 0 || indexRef.current >= slidesLength - 1) {
-          normalizeIndex();
-        }
+      startAutoplay();
+    };
 
-        startAutoplay();
-      };
+    run();
+    document.addEventListener('visibilitychange', run);
 
-      run();
-      document.addEventListener('visibilitychange', run);
-
-      return () => {
-        document.removeEventListener('visibilitychange', run);
-        stopAutoplay();
-      };
-    }, [
-      autoplayMs,
-      hasLoop,
-      indexRef,
-      normalizeIndex,
-      slidesLength,
-      startAutoplay,
-      stopAutoplay,
-    ]);
+    return () => {
+      document.removeEventListener('visibilitychange', run);
+      stopAutoplay();
+    };
+  }, [
+    autoplayMs,
+    hasLoop,
+    indexRef,
+    normalizeIndex,
+    slidesLength,
+    startAutoplay,
+    stopAutoplay,
+  ]);
 
   return { stopAutoplay, startAutoplay };
 };
