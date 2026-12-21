@@ -7,6 +7,7 @@ import {
   clampFiniteIndex,
   getNormalizedLoopIndex,
 } from '../utils/slider.utils';
+import { usePrefersReducedMotion } from '@/modules/shared/hooks';
 
 type Options = {
   images: string[];
@@ -27,11 +28,14 @@ export const useInfinitySlider = ({
   const [index, setIndex] = useState(() =>
     hasLoop ? safeStartDot + 1 : safeStartDot,
   );
+
   const [withTransition, setWithTransition] = useState(true);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const indexRef = useRef(index);
   const isTransitioningRef = useRef(false);
+
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     indexRef.current = index;
@@ -93,7 +97,7 @@ export const useInfinitySlider = ({
 
   // ================= AUTOPLAY =================
   const { startAutoplay, stopAutoplay } = useSliderAutoplay({
-    autoplayMs,
+    autoplayMs: prefersReducedMotion ? 0 : autoplayMs,
     hasLoop,
     slidesLength: slides.length,
     indexRef,
