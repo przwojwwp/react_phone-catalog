@@ -40,7 +40,7 @@ export const useSliderAutoplay = ({
       return;
     }
 
-    const run = () => {
+    const syncAutoplayWithVisibility = () => {
       if (document.hidden) {
         stopAutoplay();
         return;
@@ -53,11 +53,14 @@ export const useSliderAutoplay = ({
       startAutoplay();
     };
 
-    run();
-    document.addEventListener('visibilitychange', run);
+    syncAutoplayWithVisibility();
+    document.addEventListener('visibilitychange', syncAutoplayWithVisibility);
 
     return () => {
-      document.removeEventListener('visibilitychange', run);
+      document.removeEventListener(
+        'visibilitychange',
+        syncAutoplayWithVisibility,
+      );
       stopAutoplay();
     };
   }, [

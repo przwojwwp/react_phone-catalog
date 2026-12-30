@@ -11,17 +11,17 @@ import {
   getNormalizedLoopIndex,
 } from '../utils/slider.utils';
 
-type Options = {
+type UseInfiniteSliderParams = {
   images: string[];
   autoplayMs?: number;
   startDot?: number;
 };
 
-export const useInfinitySlider = ({
+export const useInfiniteSlider = ({
   images,
   autoplayMs = 5000,
   startDot = 0,
-}: Options) => {
+}: UseInfiniteSliderParams) => {
   const length = images.length;
   const hasLoop = length > 1;
 
@@ -160,7 +160,7 @@ export const useInfinitySlider = ({
   }, [normalizeIndex, prefersReducedMotion]);
 
   // ================= NAV =================
-  const runNavTransition = useCallback(
+  const runNavigationTransition = useCallback(
     (nextIndex: number) => {
       stopAutoplay();
       startTransition(nextIndex);
@@ -171,18 +171,18 @@ export const useInfinitySlider = ({
 
   const goTo = useCallback(
     (dot: number) => {
-      runNavTransition(hasLoop ? dot + 1 : dot);
+      runNavigationTransition(hasLoop ? dot + 1 : dot);
     },
-    [hasLoop, runNavTransition],
+    [hasLoop, runNavigationTransition],
   );
 
   const nextSlide = useCallback(() => {
-    runNavTransition(indexRef.current + 1);
-  }, [runNavTransition]);
+    runNavigationTransition(indexRef.current + 1);
+  }, [runNavigationTransition]);
 
   const prevSlide = useCallback(() => {
-    runNavTransition(indexRef.current - 1);
-  }, [runNavTransition]);
+    runNavigationTransition(indexRef.current - 1);
+  }, [runNavigationTransition]);
 
   const activeDot = length
     ? hasLoop

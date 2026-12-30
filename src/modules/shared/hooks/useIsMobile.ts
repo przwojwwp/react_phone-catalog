@@ -16,13 +16,13 @@ export const useIsMobile = (
   useEffect(() => {
     const mediaQuery = window.matchMedia(query);
 
-    const check = () => setIsMobile(!mediaQuery.matches);
+    const updateIsMobile = () => setIsMobile(!mediaQuery.matches);
 
-    check();
+    updateIsMobile();
 
-    mediaQuery.addEventListener('change', check);
+    mediaQuery.addEventListener('change', updateIsMobile);
 
-    return () => mediaQuery.removeEventListener('change', check);
+    return () => mediaQuery.removeEventListener('change', updateIsMobile);
   }, [query]);
 
   return isMobile;

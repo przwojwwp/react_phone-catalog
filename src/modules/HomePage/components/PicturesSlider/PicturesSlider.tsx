@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { useIsMobile } from '@/modules/shared/hooks';
 import { ArrowButton } from '@/modules/shared/components/ArrowButton';
 
-import { useInfinitySlider } from './hooks/useInfinitySlider';
+import { useInfiniteSlider } from './hooks/useInfiniteSlider';
 import {
   MOBILE_SLIDER_IMAGES,
   DESKTOP_SLIDER_IMAGES,
@@ -31,7 +31,7 @@ export const PicturesSlider = () => {
     onPointerUp,
     onPointerCancel,
     dragOffset,
-  } = useInfinitySlider({
+  } = useInfiniteSlider({
     autoplayMs: 5000,
     images,
   });

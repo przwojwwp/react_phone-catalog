@@ -12,13 +12,15 @@ export const usePrefersReducedMotion = () => {
   useEffect(() => {
     const mediaQuery = window.matchMedia(query);
 
-    const check = () => setPrefersReducedMotion(mediaQuery.matches);
+    const updatePrefersReducedMotion = () =>
+      setPrefersReducedMotion(mediaQuery.matches);
 
-    check();
+    updatePrefersReducedMotion();
 
-    mediaQuery.addEventListener('change', check);
+    mediaQuery.addEventListener('change', updatePrefersReducedMotion);
 
-    return () => mediaQuery.removeEventListener('change', check);
+    return () =>
+      mediaQuery.removeEventListener('change', updatePrefersReducedMotion);
   }, [query]);
 
   return prefersReducedMotion;

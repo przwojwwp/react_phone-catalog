@@ -39,15 +39,15 @@ export const useSliderSwipe = ({
   const startXRef = useRef(0);
   const startYRef = useRef(0);
   const startTimeRef = useRef(0);
-  const widthRef = useRef(1);
+  const containerWidthRef = useRef(1);
   const pendingDragOffsetRef = useRef(0);
-  const rafMoveRef = useRef<number | null>(null);
+  const moveFrameRef = useRef<number | null>(null);
   const isDraggingRef = useRef(false);
 
   const cancelMoveFrame = useCallback(() => {
-    if (rafMoveRef.current !== null) {
-      cancelAnimationFrame(rafMoveRef.current);
-      rafMoveRef.current = null;
+    if (moveFrameRef.current !== null) {
+      cancelAnimationFrame(moveFrameRef.current);
+      moveFrameRef.current = null;
     }
   }, []);
 
@@ -74,7 +74,7 @@ export const useSliderSwipe = ({
         el.setPointerCapture(e.pointerId);
       } catch {}
 
-      widthRef.current = el.clientWidth || 1;
+      containerWidthRef.current = el.clientWidth || 1;
       startXRef.current = e.clientX;
       startYRef.current = e.clientY;
       startTimeRef.current = performance.now();
@@ -113,12 +113,12 @@ export const useSliderSwipe = ({
       if (Math.abs(dy) > Math.abs(dx)) return;
 
       isDraggingRef.current = true;
-      pendingDragOffsetRef.current = clamp(dx, widthRef.current);
+      pendingDragOffsetRef.current = clamp(dx, containerWidthRef.current);
 
-      if (rafMoveRef.current === null) {
-        rafMoveRef.current = requestAnimationFrame(() => {
+      if (moveFrameRef.current === null) {
+        moveFrameRef.current = requestAnimationFrame(() => {
           setDragOffset(pendingDragOffsetRef.current);
-          rafMoveRef.current = null;
+          moveFrameRef.current = null;
         });
       }
     },
@@ -150,7 +150,7 @@ export const useSliderSwipe = ({
       const dt = Math.max(1, performance.now() - startTimeRef.current);
 
       const velocity = dx / dt;
-      const thresholdPx = widthRef.current * 0.15;
+      const thresholdPx = containerWidthRef.current * 0.15;
 
       const isHorizontal = Math.abs(dx) > Math.abs(dy);
       const isFlick = Math.abs(velocity) > 0.5;

@@ -18,20 +18,20 @@ export const ProductSlider = ({
   showFullPrice,
 }: ProductSliderProps) => {
   const [index, setIndex] = useState(0);
-  const [visibleCards, setVisibleCards] = useState(1);
+  const [visibleCardCount, setVisibleCardCount] = useState(1);
 
-  const maxIndex = Math.max(0, products.length - visibleCards);
+  const maxIndex = Math.max(0, products.length - visibleCardCount);
 
   useEffect(() => {
     setIndex(current => Math.min(current, maxIndex));
   }, [maxIndex]);
 
   const handlePrev = () => {
-    setIndex(current => Math.max(0, current - visibleCards));
+    setIndex(current => Math.max(0, current - visibleCardCount));
   };
 
   const handleNext = () => {
-    setIndex(current => Math.min(maxIndex, current + visibleCards));
+    setIndex(current => Math.min(maxIndex, current + visibleCardCount));
   };
 
   return (
@@ -59,7 +59,7 @@ export const ProductSlider = ({
       <ProductList
         products={products}
         index={index}
-        onVisibleCardsChange={setVisibleCards}
+        onVisibleCardCountChange={setVisibleCardCount}
         showFullPrice={showFullPrice}
       />
     </section>

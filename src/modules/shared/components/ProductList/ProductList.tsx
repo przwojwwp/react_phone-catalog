@@ -8,14 +8,14 @@ import styles from './ProductList.module.scss';
 interface ProductListProps {
   products: Product[];
   index: number;
-  onVisibleCardsChange: (count: number) => void;
+  onVisibleCardCountChange: (count: number) => void;
   showFullPrice?: boolean;
 }
 
 export const ProductList = ({
   products,
   index,
-  onVisibleCardsChange,
+  onVisibleCardCountChange,
   showFullPrice,
 }: ProductListProps) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -34,7 +34,7 @@ export const ProductList = ({
     if (!card) {
       setStep(0);
       setMaxOffset(0);
-      onVisibleCardsChange(1);
+      onVisibleCardCountChange(1);
 
       return;
     }
@@ -47,7 +47,7 @@ export const ProductList = ({
 
       if (!measuredCardWidth) return;
 
-      const visibleCards = Math.max(
+      const visibleCardCount = Math.max(
         1,
         Math.floor(
           (wrapperWidth + measuredGap) / (measuredCardWidth + measuredGap),
@@ -56,7 +56,7 @@ export const ProductList = ({
 
       setStep(measuredCardWidth + measuredGap);
       setMaxOffset(Math.max(0, listWidth - wrapperWidth));
-      onVisibleCardsChange(visibleCards);
+      onVisibleCardCountChange(visibleCardCount);
     };
 
     const observer = new ResizeObserver(measure);
@@ -67,7 +67,7 @@ export const ProductList = ({
     return () => {
       observer.disconnect();
     };
-  }, [products, onVisibleCardsChange]);
+  }, [products, onVisibleCardCountChange]);
 
   const offset = Math.min(index * step, maxOffset);
 
