@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 
 import { Logo } from '@/modules/shared/components/Logo';
+import { useIsMobile } from '@/modules/shared/hooks';
 import CloseIcon from '@/assets/icons/close.svg?react';
+
 import { useMobileMenu } from '../../context';
 import { NavLinks } from '../NavLinks';
 import { UtilityIcons } from '../UtilityIcons';
-import { useIsMobile } from '@/modules/shared/hooks';
 
 import styles from './MobileMenu.module.scss';
 

@@ -1,8 +1,9 @@
 import cn from 'classnames';
 
-import { useInfinitySlider } from './hooks/useInfinitySlider';
 import { useIsMobile } from '@/modules/shared/hooks';
 import { ArrowButton } from '@/modules/shared/components/ArrowButton';
+
+import { useInfinitySlider } from './hooks/useInfinitySlider';
 import {
   MOBILE_SLIDER_IMAGES,
   DESKTOP_SLIDER_IMAGES,

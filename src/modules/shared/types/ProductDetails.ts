@@ -1,4 +1,4 @@
-type ProductDetails = {
+export type ProductDetails = {
   id: string;
   category: 'phones' | 'tablets' | 'accessories';
   namespaceId: string;

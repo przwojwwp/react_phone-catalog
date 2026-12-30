@@ -1,7 +1,7 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+
 import { HomePage } from './modules/HomePage';
 import { PhonePage } from './modules/PhonePage';
-
-import { Navigate, Route, Routes } from 'react-router-dom';
 import { MainLayout } from './modules/Layout';
 import { NotFoundPage } from './modules/NotFoundPage';
 

@@ -1,4 +1,4 @@
-type Product = {
+export type Product = {
   id: number;
   category: 'phones' | 'tablets' | 'accessories';
   itemId: string;

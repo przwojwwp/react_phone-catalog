@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { ArrowButton } from '../ArrowButton';
 import { ProductList } from '../ProductList';
+import type { Product } from '../../types/Product';
 
 import styles from './ProductSlider.module.scss';
 

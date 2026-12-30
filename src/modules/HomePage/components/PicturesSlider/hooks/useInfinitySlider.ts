@@ -1,4 +1,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+
+import { usePrefersReducedMotion } from '@/modules/shared/hooks';
+
 import { useSliderAutoplay } from './useSliderAutoplay';
 import { useSliderSwipe } from './useSliderSwipe';
 import {
@@ -7,7 +10,6 @@ import {
   clampFiniteIndex,
   getNormalizedLoopIndex,
 } from '../utils/slider.utils';
-import { usePrefersReducedMotion } from '@/modules/shared/hooks';
 
 type Options = {
   images: string[];

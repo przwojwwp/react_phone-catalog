@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 
+import type { Product } from '@/modules/shared/types/Product';
+
 import styles from './ShopByCategory.module.scss';
 
 const categories = [

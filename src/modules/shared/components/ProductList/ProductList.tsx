@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { ProductCard } from '../ProductCard';
+import type { Product } from '../../types/Product';
 
 import styles from './ProductList.module.scss';
 

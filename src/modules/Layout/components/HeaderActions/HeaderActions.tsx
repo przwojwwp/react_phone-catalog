@@ -1,5 +1,6 @@
 import BurgerIcon from '@/assets/icons/burger-menu.svg?react';
-import { useMobileMenu } from '../../context/MobileMenuContext';
+
+import { useMobileMenu } from '../../context';
 import { UtilityIcons } from '../UtilityIcons';
 
 import styles from './HeaderActions.module.scss';

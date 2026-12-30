@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+
 import { NAV_LINKS } from '../../constants/navLinks.constants';
 
 import styles from './NavLinks.module.scss';

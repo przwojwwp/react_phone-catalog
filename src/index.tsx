@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
-import { App } from './App';
 import { HashRouter as Router } from 'react-router-dom';
-import { MobileMenuProvider } from './modules/Layout/context/MobileMenuContext';
+
+import { App } from './App';
+import { MobileMenuProvider } from './modules/Layout/context';
 
 import './styles/main.scss';
 

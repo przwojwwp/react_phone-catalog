@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
+import { ProductSlider } from '@/modules/shared/components/ProductSlider';
+import { useProducts } from '@/modules/shared/hooks';
+
 import { PicturesSlider } from './components/PicturesSlider';
 import { ShopByCategory } from './components/ShopByCategory';
-import { ProductSlider } from '../shared/components/ProductSlider';
-
-import { useProducts } from '../shared/hooks/useProducts';
 
 import styles from './HomePage.module.scss';
 

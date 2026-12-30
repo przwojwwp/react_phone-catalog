@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+import type { Product } from '../types/Product';
+
 export const useProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
 

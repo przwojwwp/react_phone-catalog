@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 
-import styles from './ProductCard.module.scss';
 import HeartIcon from '@/assets/icons/heart.svg?react';
+
 import { ProductImage } from '../ProductImage';
+import type { Product } from '../../types/Product';
+
+import styles from './ProductCard.module.scss';
 
 type ProductCardProps = {
   product: Product;
