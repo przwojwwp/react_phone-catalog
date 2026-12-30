@@ -1,5 +1,6 @@
-import styles from './Navigation.module.scss';
 import { NavLinks } from '../NavLinks';
+
+import styles from './Navigation.module.scss';
 
 export const Navigation = () => {
   return (

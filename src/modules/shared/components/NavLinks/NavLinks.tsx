@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { NAV_LINKS } from '../../constants/navLinks';
+
 import styles from './NavLinks.module.scss';
 
 export const NavLinks = ({ onItemClick }: { onItemClick?: () => void }) => {

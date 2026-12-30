@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import variables from '@/styles/exportedVariables.module.scss';
 
 export const useIsMobile = (

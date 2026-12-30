@@ -1,6 +1,7 @@
-import { NavLink } from 'react-router-dom';
-import LogoSvg from '@/assets/logo/logo.svg?react';
 import cn from 'classnames';
+import { NavLink } from 'react-router-dom';
+
+import LogoSvg from '@/assets/logo/logo.svg?react';
 
 import styles from './Logo.module.scss';
 

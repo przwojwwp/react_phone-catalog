@@ -1,5 +1,6 @@
-import { ArrowIcon, type ArrowDirection } from '../ArrowIcon';
 import cn from 'classnames';
+
+import { ArrowIcon, type ArrowDirection } from '../ArrowIcon';
 
 import styles from './ArrowButton.module.scss';
 

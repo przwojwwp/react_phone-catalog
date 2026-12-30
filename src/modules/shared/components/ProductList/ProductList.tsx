@@ -1,6 +1,8 @@
-import styles from './ProductList.module.scss';
-import { ProductCard } from '../ProductCard';
 import { useEffect, useRef, useState } from 'react';
+
+import { ProductCard } from '../ProductCard';
+
+import styles from './ProductList.module.scss';
 
 interface ProductListProps {
   products: Product[];

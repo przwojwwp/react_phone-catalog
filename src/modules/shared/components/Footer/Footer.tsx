@@ -1,5 +1,6 @@
 import { BackToTop } from '../BackToTop';
 import { Logo } from '../Logo';
+
 import styles from './Footer.module.scss';
 
 export const Footer = () => {

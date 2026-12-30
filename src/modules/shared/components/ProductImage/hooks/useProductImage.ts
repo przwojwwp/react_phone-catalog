@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+
 import { getCropBounds, renderImage } from '../utils/canvasImage';
 
 export const useProductImage = (src: string) => {

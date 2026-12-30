@@ -1,5 +1,6 @@
-import ArrowSvg from '@/assets/icons/arrow.svg?react';
 import cn from 'classnames';
+
+import ArrowSvg from '@/assets/icons/arrow.svg?react';
 
 import styles from './ArrowIcon.module.scss';
 

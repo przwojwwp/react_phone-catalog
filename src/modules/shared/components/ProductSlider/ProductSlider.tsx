@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+
 import { ArrowButton } from '../ArrowButton';
 import { ProductList } from '../ProductList';
+
 import styles from './ProductSlider.module.scss';
 
 type ProductSliderProps = {

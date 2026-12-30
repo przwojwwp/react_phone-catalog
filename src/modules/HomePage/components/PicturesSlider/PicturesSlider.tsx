@@ -1,5 +1,4 @@
 import cn from 'classnames';
-import styles from './PicturesSlider.module.scss';
 
 import { useInfinitySlider } from './hooks/useInfinitySlider';
 import { useIsMobile } from '@/modules/shared/hooks';
@@ -8,6 +7,8 @@ import {
   MOBILE_SLIDER_IMAGES,
   DESKTOP_SLIDER_IMAGES,
 } from './slider.constants';
+
+import styles from './PicturesSlider.module.scss';
 
 export const PicturesSlider = () => {
   const isMobile = useIsMobile();
