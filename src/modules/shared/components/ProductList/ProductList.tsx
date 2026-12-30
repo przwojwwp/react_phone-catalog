@@ -5,12 +5,12 @@ import type { Product } from '../../types/Product';
 
 import styles from './ProductList.module.scss';
 
-interface ProductListProps {
+type ProductListProps = {
   products: Product[];
   index: number;
   onVisibleCardCountChange: (count: number) => void;
   showFullPrice?: boolean;
-}
+};
 
 export const ProductList = ({
   products,

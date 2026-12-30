@@ -3,10 +3,10 @@ import { NavLink } from 'react-router-dom';
 import HeartIcon from '@/assets/icons/heart.svg?react';
 import CartIcon from '@/assets/icons/cart.svg?react';
 
-interface UtilityIconsProps {
+type UtilityIconsProps = {
   className?: string;
   onItemClick?: () => void;
-}
+};
 
 export const UtilityIcons = ({ className, onItemClick }: UtilityIconsProps) => {
   return (
