@@ -2,7 +2,7 @@
   "extends": "@mate-academy/students-ts-config",
   "include": ["src"],
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
+    "ignoreDeprecations": "5.0",
     "sourceMap": false,
     "types": ["node", "cypress"],
     "baseUrl": ".",
