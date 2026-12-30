@@ -1,5 +1,5 @@
 import { HeaderActions } from '../HeaderActions';
-import { Logo } from '../Logo';
+import { Logo } from '@/modules/shared/components/Logo';
 import { Navigation } from '../Navigation';
 
 import styles from './Header.module.scss';

@@ -1,5 +1,5 @@
-import { BackToTop } from '../BackToTop';
-import { Logo } from '../Logo';
+import { BackToTop } from '@/modules/shared/components/BackToTop';
+import { Logo } from '@/modules/shared/components/Logo';
 
 import styles from './Footer.module.scss';
 

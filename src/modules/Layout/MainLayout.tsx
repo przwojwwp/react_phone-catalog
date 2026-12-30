@@ -1,8 +1,8 @@
 import { Outlet } from 'react-router-dom';
 
-import { Header } from '../shared/components/Header';
-import { MobileMenu } from '../shared/components/MobileMenu';
-import { Footer } from '../shared/components/Footer';
+import { Header } from './components/Header';
+import { MobileMenu } from './components/MobileMenu';
+import { Footer } from './components/Footer';
 
 import styles from './MainLayout.module.scss';
 
