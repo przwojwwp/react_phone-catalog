@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useSliderAutoplay } from './useSliderAutoplay';
 import { useSliderSwipe } from './useSliderSwipe';
 import {
@@ -23,43 +30,62 @@ export const useInfinitySlider = ({
   const length = images.length;
   const hasLoop = length > 1;
 
+  const prefersReducedMotion = usePrefersReducedMotion();
+
   const safeStartDot = Math.max(0, Math.min(length - 1, startDot));
 
   const [index, setIndex] = useState(() =>
     hasLoop ? safeStartDot + 1 : safeStartDot,
   );
 
-  const [withTransition, setWithTransition] = useState(true);
+  const [withTransition, setWithTransition] = useState(!prefersReducedMotion);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const indexRef = useRef(index);
   const isTransitioningRef = useRef(false);
-
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    indexRef.current = index;
-  }, [index]);
+  const resetFrameRef = useRef<number | null>(null);
 
   // ================= SLIDES =================
   const slides = useMemo(() => buildSlides(images, hasLoop), [images, hasLoop]);
 
+  const updateIndex = useCallback((nextIndex: number) => {
+    indexRef.current = nextIndex;
+    setIndex(nextIndex);
+  }, []);
+
+  const cancelResetFrame = useCallback(() => {
+    if (resetFrameRef.current !== null) {
+      cancelAnimationFrame(resetFrameRef.current);
+      resetFrameRef.current = null;
+    }
+  }, []);
+
   const resetTransition = useCallback(() => {
+    cancelResetFrame();
     setWithTransition(false);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+
+    if (prefersReducedMotion) {
+      isTransitioningRef.current = false;
+      return;
+    }
+
+    isTransitioningRef.current = true;
+
+    resetFrameRef.current = requestAnimationFrame(() => {
+      resetFrameRef.current = requestAnimationFrame(() => {
         setWithTransition(true);
         isTransitioningRef.current = false;
+        resetFrameRef.current = null;
       });
     });
-  }, []);
+  }, [cancelResetFrame, prefersReducedMotion]);
 
   const finishImmediateJump = useCallback(
     (nextIndex: number) => {
-      setIndex(nextIndex);
+      updateIndex(nextIndex);
       resetTransition();
     },
-    [resetTransition],
+    [updateIndex, resetTransition],
   );
 
   const normalizeIndex = useCallback(() => {
@@ -76,7 +102,7 @@ export const useInfinitySlider = ({
     }
 
     finishImmediateJump(nextIndex);
-  }, [finishImmediateJump, getNormalizedLoopIndex, hasLoop, length]);
+  }, [finishImmediateJump, hasLoop, length]);
 
   const startTransition = useCallback(
     (nextIndex: number) => {
@@ -97,17 +123,27 @@ export const useInfinitySlider = ({
 
       isTransitioningRef.current = shouldAnimate;
       setWithTransition(shouldAnimate);
-
-      if (!shouldAnimate) {
-        indexRef.current = targetIndex;
-      }
-
-      setIndex(targetIndex);
+      updateIndex(targetIndex);
 
       return true;
     },
-    [hasLoop, length, prefersReducedMotion],
+    [hasLoop, length, prefersReducedMotion, updateIndex],
   );
+
+  // ================= REDUCED MOTION =================
+  useLayoutEffect(() => {
+    cancelResetFrame();
+
+    const normalizedIndex = hasLoop
+      ? getNormalizedLoopIndex(indexRef.current, length)
+      : clampFiniteIndex(indexRef.current, length);
+
+    setWithTransition(false);
+    updateIndex(length ? normalizedIndex : 0);
+    isTransitioningRef.current = false;
+
+    return cancelResetFrame;
+  }, [prefersReducedMotion, hasLoop, length, cancelResetFrame, updateIndex]);
 
   // ================= AUTOPLAY =================
   const { startAutoplay, stopAutoplay } = useSliderAutoplay({
@@ -121,23 +157,12 @@ export const useInfinitySlider = ({
 
   // ================= TRANSITION =================
   const onTransitionEnd = useCallback(() => {
-    if (!isTransitioningRef.current) return;
-    if (!hasLoop) {
-      isTransitioningRef.current = false;
+    if (prefersReducedMotion || !isTransitioningRef.current) {
       return;
     }
 
-    if (index <= 0 || index >= slides.length - 1) {
-      finishImmediateJump(getNormalizedLoopIndex(index, length));
-    } else isTransitioningRef.current = false;
-  }, [
-    finishImmediateJump,
-    getNormalizedLoopIndex,
-    hasLoop,
-    index,
-    length,
-    slides.length,
-  ]);
+    normalizeIndex();
+  }, [normalizeIndex, prefersReducedMotion]);
 
   // ================= NAV =================
   const runNavTransition = useCallback(
@@ -186,13 +211,14 @@ export const useInfinitySlider = ({
     setWithTransition,
     stopAutoplay,
     startAutoplay,
+    prefersReducedMotion,
     clamp,
   });
 
   return {
     slides,
     index,
-    withTransition,
+    withTransition: !prefersReducedMotion && withTransition,
     onTransitionEnd,
     goTo,
     nextSlide,
