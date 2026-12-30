@@ -20,15 +20,16 @@ export const HomePage = () => {
   }, [products]);
 
   const hotPrices = useMemo(() => {
-    return products.toSorted(
-      (a, b) => b.fullPrice - b.price - (a.fullPrice - a.price),
-    );
+    return products
+      .filter(product => product.fullPrice > product.price)
+      .toSorted((a, b) => b.fullPrice - b.price - (a.fullPrice - a.price));
   }, [products]);
 
   return (
     <div className={styles.homePage}>
+      <h1 className="visually-hidden">Product Catalog</h1>
       <section className={styles.hero}>
-        <h1 className={styles.title}>Welcome to Nice Gadgets store!</h1>
+        <h2 className={styles.title}>Welcome to Nice Gadgets store!</h2>
 
         <PicturesSlider />
       </section>
